@@ -414,41 +414,112 @@ Deno.serve(async (req: Request) => {
                 </div>
                 `;
             } else if (isPortuguese) {
+                subject = `Conheça a ${config.display_name}`;
+                const contactEmail = config.smtp_username || `hello@${config.domain}`;
                 html = `
-                <div style="font-family: sans-serif; max-width: 600px; margin: 20px auto; padding: 20px; border: 1px solid #eee; border-radius: 8px; background-color: #ffffff;">
-                    <h2 style="color: #2e7d32; margin-top: 0; text-align: center; font-size: 24px;">Bem-vindo à ${config.display_name}</h2>
-                    <p style="font-size: 16px; color: #333;">Olá <strong>${fullName}</strong>,</p>
-                    <p style="font-size: 15px; color: #555; line-height: 1.6;">
-                        A sua conta como <strong>${roleName}</strong> foi criada com sucesso.
-                        Estamos entusiasmados por tê-lo na nossa rede de profissionais de energia.
-                    </p>
-
-                    <div style="background-color: #f1f8e9; padding: 22px; border-radius: 8px; border: 1px solid #c5e1a5; margin: 30px 0;">
-                        <h3 style="margin-top: 0; font-size: 14px; color: #2e7d32; text-transform: uppercase; letter-spacing: 0.5px;">Os seus Dados de Acesso</h3>
-                        <p style="margin: 10px 0; font-size: 15px; color: #333;"><strong>Email:</strong> ${email}</p>
-                        ${password ? `<p style="margin: 10px 0; font-size: 15px; color: #333;"><strong>Palavra-passe Temporária:</strong> <code style="background:#fff; padding:4px 8px; border-radius:4px; border:1px solid #ddd; font-size:15px;">${password}</code></p>` : ''}
-                        <p style="margin: 15px 0 0 0; font-size: 13px; color: #b71c1c; line-height: 1.5;">
-                            <strong>⚠ Importante:</strong> Por favor altere esta palavra-passe após o primeiro início de sessão nas definições do seu painel, ou utilize "Esqueci-me da palavra-passe" na página de início de sessão a qualquer momento.
-                        </p>
-                    </div>
-
-                    <div style="text-align: center; margin: 35px 0;">
-                        <a href="${loginUrl}" target="_blank" style="display:inline-block;background-color:#2e7d32;color:#ffffff;padding:16px 35px;text-decoration:none;border-radius:6px;font-weight:bold;font-size:18px;box-shadow: 0 4px 6px rgba(0,0,0,0.15);">
-                            Iniciar Sessão
-                        </a>
-                    </div>
-
-                    <p style="color: #888; font-size: 13px; text-align: center;">
-                        URL de Início de Sessão:<br>
-                        <a href="${loginUrl}" style="color: #2e7d32; text-decoration: none; font-size: 12px; word-break: break-all;">${loginUrl}</a>
-                    </p>
-
-                    <hr style="border: 0; border-top: 1px solid #eee; margin: 30px 0;">
-                    <p style="font-size: 12px; color: #999; text-align: center; line-height: 1.6;">
-                        &copy; ${new Date().getFullYear()} ${config.display_name}.<br>
-                        Apoiando objetivos de energia sustentável através de certificações profissionais.
-                    </p>
+                <!DOCTYPE html>
+                <html lang="pt-PT">
+                <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Conheça a ${config.display_name}</title></head>
+                <body style="margin:0;padding:0;background-color:#F1F4F2;">
+                <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#F1F4F2;">
+                    Registo e utilização gratuitos. Sem mensalidades nem comissões.
                 </div>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F1F4F2;">
+                  <tr>
+                    <td align="center" style="padding:40px 16px;">
+                      <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background-color:#FFFFFF;border-radius:10px;overflow:hidden;border:1px solid #E1E7E3;">
+                        <tr>
+                          <td bgcolor="#0F3D24" style="background-color:#0F3D24;padding:32px 40px 36px 48px;">
+                            <p style="margin:0 0 28px 0;font-size:13px;line-height:18px;font-weight:bold;color:#8DC63F;letter-spacing:1.5px;text-transform:uppercase;font-family:Arial,Helvetica,sans-serif;">${config.display_name}</p>
+                            <h1 style="margin:0;font-size:32px;line-height:38px;font-weight:bold;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;">Conheça a ${config.display_name}</h1>
+                            <p style="margin:14px 0 0 0;font-size:16px;line-height:25px;color:#CFE6D6;font-family:Arial,Helvetica,sans-serif;">Uma plataforma que aproxima proprietários de imóveis e Peritos Qualificados em certificação energética.</p>
+                          </td>
+                        </tr>
+                        <tr><td style="font-size:0;line-height:0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td height="6" style="height:6px;background-color:#00843D;font-size:0;line-height:0;">&nbsp;</td><td height="6" style="height:6px;background-color:#1BA548;font-size:0;line-height:0;">&nbsp;</td><td height="6" style="height:6px;background-color:#8DC63F;font-size:0;line-height:0;">&nbsp;</td><td height="6" style="height:6px;background-color:#E3D200;font-size:0;line-height:0;">&nbsp;</td><td height="6" style="height:6px;background-color:#FDB913;font-size:0;line-height:0;">&nbsp;</td><td height="6" style="height:6px;background-color:#F37021;font-size:0;line-height:0;">&nbsp;</td><td height="6" style="height:6px;background-color:#ED1C24;font-size:0;line-height:0;">&nbsp;</td></tr></table></td></tr>
+                        <tr>
+                          <td style="padding:24px 48px 0 48px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:26px;color:#3D4A44;">
+                            <p style="margin:0 0 12px 0;">Olá ${fullName},</p>
+                            <p style="margin:0;">A sua conta como <strong style="color:#1A2420;">${roleName}</strong> foi criada com sucesso. <strong style="color:#1A2420;">Para si, é totalmente gratuito.</strong></p>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td style="padding:28px 48px 0 48px;">
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                              <tr>
+                                <td width="33%" align="center" style="padding:20px 8px 22px 8px;background-color:#F4F8F5;border-top:5px solid #00843D;border-radius:4px 4px 10px 10px;font-family:Arial,Helvetica,sans-serif;">
+                                  <p style="margin:0;font-size:36px;line-height:40px;font-weight:bold;color:#14532D;">0&nbsp;€</p>
+                                  <p style="margin:6px 0 0 0;font-size:13px;line-height:18px;color:#3D4A44;">registo</p>
+                                </td>
+                                <td width="12" style="font-size:0;line-height:0;">&nbsp;</td>
+                                <td width="33%" align="center" style="padding:20px 8px 22px 8px;background-color:#F4F8F5;border-top:5px solid #1BA548;border-radius:4px 4px 10px 10px;font-family:Arial,Helvetica,sans-serif;">
+                                  <p style="margin:0;font-size:36px;line-height:40px;font-weight:bold;color:#14532D;">0&nbsp;€</p>
+                                  <p style="margin:6px 0 0 0;font-size:13px;line-height:18px;color:#3D4A44;">mensalidade</p>
+                                </td>
+                                <td width="12" style="font-size:0;line-height:0;">&nbsp;</td>
+                                <td width="33%" align="center" style="padding:20px 8px 22px 8px;background-color:#F4F8F5;border-top:5px solid #8DC63F;border-radius:4px 4px 10px 10px;font-family:Arial,Helvetica,sans-serif;">
+                                  <p style="margin:0;font-size:36px;line-height:40px;font-weight:bold;color:#14532D;">0&nbsp;%</p>
+                                  <p style="margin:6px 0 0 0;font-size:13px;line-height:18px;color:#3D4A44;">comissão</p>
+                                </td>
+                              </tr>
+                            </table>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td style="padding:24px 48px 0 48px;">
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F1F8E9;border-radius:10px;border:1px solid #C5E1A5;">
+                              <tr>
+                                <td style="padding:22px;font-family:Arial,Helvetica,sans-serif;">
+                                  <p style="margin:0 0 12px 0;font-size:14px;color:#2E7D32;text-transform:uppercase;letter-spacing:0.5px;font-weight:bold;">Os seus Dados de Acesso</p>
+                                  <p style="margin:8px 0;font-size:15px;color:#333;"><strong>Email:</strong> ${email}</p>
+                                  ${password ? `<p style="margin:8px 0;font-size:15px;color:#333;"><strong>Palavra-passe Temporária:</strong> <code style="background:#fff;padding:4px 8px;border-radius:4px;border:1px solid #ddd;font-size:15px;">${password}</code></p>` : ''}
+                                  <p style="margin:12px 0 0 0;font-size:13px;color:#B71C1C;line-height:1.5;">
+                                    <strong>⚠ Importante:</strong> Por favor altere esta palavra-passe após o primeiro início de sessão nas definições do seu painel, ou utilize "Esqueci-me da palavra-passe" na página de início de sessão a qualquer momento.
+                                  </p>
+                                </td>
+                              </tr>
+                            </table>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td align="center" style="padding:32px 48px 0 48px;">
+                            <a href="${loginUrl}" target="_blank" style="display:inline-block;background-color:#1F6B3A;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:20px;font-weight:bold;text-decoration:none;padding:16px 40px;border-radius:7px;">Iniciar Sessão</a>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td align="center" style="padding:14px 48px 0 48px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:21px;color:#6B7772;">
+                            Sem compromisso. Se não tiver interesse, pode <a href="mailto:${contactEmail}?subject=Remover%20os%20meus%20dados" style="color:#6B7772;text-decoration:underline;">remover os seus dados</a>.
+                          </td>
+                        </tr>
+                        <tr>
+                          <td style="padding:32px 48px 0 48px;">
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #E1E7E3;">
+                              <tr>
+                                <td style="padding:20px 0 0 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:21px;color:#5E6B66;">
+                                  <strong style="color:#1A2420;">Como é financiada a plataforma?</strong> O proprietário paga uma taxa de serviço de 20&nbsp;€ quando aceita um orçamento. Os Peritos Qualificados não pagam nada.
+                                </td>
+                              </tr>
+                            </table>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td style="padding:28px 48px 40px 48px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#3D4A44;">
+                            Com os melhores cumprimentos,<br><strong style="color:#1A2420;">Equipa ${config.display_name}</strong>
+                          </td>
+                        </tr>
+                      </table>
+                      <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;">
+                        <tr>
+                          <td align="center" style="padding:22px 48px 0 48px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;color:#8A9590;">
+                            Obtivemos os seus contactos profissionais através do registo submetido na nossa plataforma. <a href="${websiteUrl}/privacy" style="color:#5E6B66;text-decoration:underline;">Privacidade</a> · <a href="mailto:${contactEmail}" style="color:#5E6B66;text-decoration:underline;">${contactEmail}</a><br>
+                            ${config.display_name} · Portugal · <a href="mailto:${contactEmail}?subject=Remover%20os%20meus%20dados" style="color:#5E6B66;text-decoration:underline;">Cancelar subscrição</a>
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                </table>
+                </body>
+                </html>
                 `;
             } else if (isSpanish) {
                 html = `
