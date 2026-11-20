@@ -379,7 +379,7 @@ const Layout = () => {
                                 france: { number: '+33123456789', display: '+33 1 23 45 67 89', label: 'Appelez-nous' },
                                 england: { number: '+447464782668', display: '+44 7464 782668', label: 'Talk to Us' },
                             };
-                            const cfg = phoneConfig[tenant] || { number: '0818213131', display: '0818213131', label: 'Talk to Us' };
+                            const cfg = phoneConfig[tenant] || { number: '+35319462180', display: '+353 1 946 2180', label: 'Talk to Us' };
                             return (
                                 <a
                                     href={`tel:${cfg.number}`}
@@ -394,7 +394,7 @@ const Layout = () => {
 
                         {/* Mobile: icon-only phone button */}
                         <a
-                            href={`tel:${tenant === 'france' ? '+33123456789' : tenant === 'portugal' ? '+351920123456' : tenant === 'england' ? '+447464782668' : isSpanish ? '+34613907509' : '0818213131'}`}
+                            href={`tel:${tenant === 'france' ? '+33123456789' : tenant === 'portugal' ? '+351920123456' : tenant === 'england' ? '+447464782668' : isSpanish ? '+34613907509' : '+35319462180'}`}
                             className="flex sm:hidden items-center justify-center w-10 h-10 bg-[#007F00] hover:bg-[#006600] rounded-full text-white transition-colors"
                         >
                             <Phone size={16} />

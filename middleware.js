@@ -484,8 +484,11 @@ function orgSchema(tenant) {
         },
         description: "Ireland's largest BER certificate platform. Compare quotes from 100+ SEAI-registered assessors nationwide.",
         areaServed: { '@type': 'Country', name: 'Ireland', sameAs: 'https://www.wikidata.org/wiki/Q27' },
+        address: { '@type': 'PostalAddress', streetAddress: 'Unit 7A, Keypoint Business Park, Rosemount Park Drive, Rosemount Business Park', addressLocality: 'Dublin', postalCode: 'D11', addressCountry: 'IE' },
+        telephone: '+353 1 946 2180',
+        email: 'hello@theberman.eu',
         knowsAbout: ['Building Energy Rating','BER Certificate Ireland','SEAI','Energy Efficiency','Home Energy Assessment'],
-        contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', availableLanguage: 'English', areaServed: 'IE' },
+        contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: '+353 1 946 2180', availableLanguage: 'English', areaServed: 'IE' },
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
           name: 'Building Energy Rating Services',
